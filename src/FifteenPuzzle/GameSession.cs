@@ -4,7 +4,7 @@ using FifteenPuzzle.IO.Actions;
 
 namespace FifteenPuzzle;
 
-public sealed class GameSession
+public class GameSession
 {
     private readonly Board _board;
     private readonly IRenderer _renderer;

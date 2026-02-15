@@ -1,6 +1,6 @@
 namespace FifteenPuzzle.Game;
 
-public sealed class BoardGenerator
+public class BoardGenerator
 {
     private readonly Random _random;
 

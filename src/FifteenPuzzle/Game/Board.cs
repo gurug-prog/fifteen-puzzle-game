@@ -1,6 +1,6 @@
 namespace FifteenPuzzle.Game;
 
-public sealed class Board
+public class Board
 {
     public const int Size = 4;
     public const int TileCount = Size * Size;
