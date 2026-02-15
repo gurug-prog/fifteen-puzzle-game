@@ -1,0 +1,13 @@
+FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
+WORKDIR /src
+
+# Copy project files for layer caching
+COPY FifteenPuzzle.slnx ./
+COPY src/FifteenPuzzle/FifteenPuzzle.csproj src/FifteenPuzzle/
+COPY tests/FifteenPuzzle.Tests/FifteenPuzzle.Tests.csproj tests/FifteenPuzzle.Tests/
+RUN dotnet restore
+
+# Copy all source code
+COPY . .
+
+ENTRYPOINT ["dotnet", "test", "--no-restore", "--logger:console;verbosity=normal"]
