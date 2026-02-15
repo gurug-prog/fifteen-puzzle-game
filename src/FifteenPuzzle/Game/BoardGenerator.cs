@@ -1,8 +1,5 @@
 namespace FifteenPuzzle.Game;
 
-/// <summary>
-/// Generates random, guaranteed-solvable 15-puzzle boards.
-/// </summary>
 public sealed class BoardGenerator
 {
     private readonly Random _random;
@@ -34,7 +31,6 @@ public sealed class BoardGenerator
         if (IsSolvable(values))
             return;
 
-        // Find the first two non-empty tiles and swap them
         int first = -1, second = -1;
 
         for (int i = 0; i < values.Length; i++)
@@ -53,9 +49,6 @@ public sealed class BoardGenerator
         (values[first], values[second]) = (values[second], values[first]);
     }
 
-    /// <summary>
-    /// A 4×4 sliding puzzle is solvable when (inversions + blankRowFromBottom) is odd.
-    /// </summary>
     internal static bool IsSolvable(int[] values)
     {
         int inversions = CountInversions(values);
@@ -66,10 +59,6 @@ public sealed class BoardGenerator
         return (inversions + blankRowFromBottom) % 2 != 0;
     }
 
-    /// <summary>
-    /// Counts the number of inversions — pairs (a, b) where a appears before b in
-    /// the sequence and a > b, ignoring the empty tile (0).
-    /// </summary>
     internal static int CountInversions(int[] values)
     {
         int inversions = 0;

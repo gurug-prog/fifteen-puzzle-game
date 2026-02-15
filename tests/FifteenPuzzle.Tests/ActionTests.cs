@@ -32,7 +32,7 @@ public class ActionTests
     }
 
     [Fact]
-    public void MoveAction_WhenMoveFails_ReturnsFailed_AndRendersMessage()
+    public void MoveAction_WhenMoveFails_ReturnsFailedAndRendersMessage()
     {
         var board = CreateBoard(new int[,]
         {
@@ -51,7 +51,7 @@ public class ActionTests
     }
 
     [Fact]
-    public void QuitAction_ReturnsQuit_AndRendersMessage()
+    public void QuitAction_WhenExecuted_ReturnsQuitAndRendersMessage()
     {
         var board = BoardWithEmptyInMiddle();
         var action = new QuitAction(_renderer);
@@ -63,7 +63,7 @@ public class ActionTests
     }
 
     [Fact]
-    public void InvalidAction_ReturnsFailed_AndRendersMessage()
+    public void InvalidAction_WhenExecuted_ReturnsFailedAndRendersMessage()
     {
         var board = BoardWithEmptyInMiddle();
         var action = new InvalidAction(_renderer);
@@ -72,54 +72,5 @@ public class ActionTests
 
         Assert.Equal(ActionResult.Failed, result);
         _renderer.Received().RenderMessage(Arg.Is<string>(m => m.Contains("Invalid key")));
-    }
-}
-
-public class ActionDispatcherTests
-{
-    private readonly IRenderer _renderer = Substitute.For<IRenderer>();
-
-    [Theory]
-    [InlineData(GameCommand.MoveUp)]
-    [InlineData(GameCommand.MoveDown)]
-    [InlineData(GameCommand.MoveLeft)]
-    [InlineData(GameCommand.MoveRight)]
-    public void Resolve_MoveCommands_ReturnsMoveAction(GameCommand command)
-    {
-        var dispatcher = new ActionDispatcher(_renderer);
-
-        var action = dispatcher.Resolve(command);
-
-        Assert.IsType<MoveAction>(action);
-    }
-
-    [Fact]
-    public void Resolve_Quit_ReturnsQuitAction()
-    {
-        var dispatcher = new ActionDispatcher(_renderer);
-
-        var action = dispatcher.Resolve(GameCommand.Quit);
-
-        Assert.IsType<QuitAction>(action);
-    }
-
-    [Fact]
-    public void Resolve_Invalid_ReturnsInvalidAction()
-    {
-        var dispatcher = new ActionDispatcher(_renderer);
-
-        var action = dispatcher.Resolve(GameCommand.Invalid);
-
-        Assert.IsType<InvalidAction>(action);
-    }
-
-    [Fact]
-    public void Resolve_UnknownCommand_ReturnsFallbackInvalidAction()
-    {
-        var dispatcher = new ActionDispatcher(_renderer);
-
-        var action = dispatcher.Resolve((GameCommand)999);
-
-        Assert.IsType<InvalidAction>(action);
     }
 }

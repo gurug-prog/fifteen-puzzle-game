@@ -15,7 +15,7 @@ public class BoardTests
     };
 
     [Fact]
-    public void Constructor_SetsCorrectTileValues()
+    public void Constructor_WhenCreated_SetsCorrectTileValues()
     {
         var board = CreateBoard(SolvedTiles);
 
@@ -25,7 +25,7 @@ public class BoardTests
     }
 
     [Fact]
-    public void Constructor_IdentifiesEmptyPosition()
+    public void Constructor_WhenCreated_IdentifiesEmptyPosition()
     {
         var board = CreateBoard(SolvedTiles);
 
@@ -311,7 +311,7 @@ public class BoardTests
     }
 
     [Fact]
-    public void Indexer_OutOfBounds_Throws()
+    public void Indexer_WhenOutOfBounds_Throws()
     {
         var board = CreateBoard(SolvedTiles);
 

@@ -2,9 +2,6 @@ using FifteenPuzzle.Game;
 
 namespace FifteenPuzzle.IO.Actions;
 
-/// <summary>
-/// Ends the game session.
-/// </summary>
 public sealed class QuitAction : IGameAction
 {
     private readonly IRenderer _renderer;

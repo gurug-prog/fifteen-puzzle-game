@@ -9,11 +9,8 @@ public class GameSessionTests
     private readonly IRenderer _renderer = Substitute.For<IRenderer>();
     private readonly IInputReader _inputReader = Substitute.For<IInputReader>();
 
-    private GameSession CreateSession(Board board)
-    {
-        var dispatcher = new ActionDispatcher(_renderer);
-        return new GameSession(board, _renderer, _inputReader, dispatcher);
-    }
+    private GameSession CreateSession(Board board) =>
+        new(board, _renderer, _inputReader);
 
     private static Board CreateAlmostSolvedBoard() =>
         new(new int[,]
@@ -31,7 +28,7 @@ public class GameSessionTests
     }
 
     [Fact]
-    public void Run_Quit_EndsGameImmediately()
+    public void Run_WhenQuitInput_EndsGameImmediately()
     {
         var board = CreateAlmostSolvedBoard();
         SetupCommands(GameCommand.Quit);
@@ -43,7 +40,7 @@ public class GameSessionTests
     }
 
     [Fact]
-    public void Run_InvalidInput_ShowsErrorAndContinues()
+    public void Run_WhenInvalidInput_ShowsErrorAndContinues()
     {
         var board = CreateAlmostSolvedBoard();
         SetupCommands(GameCommand.Invalid, GameCommand.Quit);
@@ -54,7 +51,7 @@ public class GameSessionTests
     }
 
     [Fact]
-    public void Run_FailedMove_ShowsCannotMoveMessage()
+    public void Run_WhenFailedMove_ShowsCannotMoveMessage()
     {
         var board = new Board(new int[,]
         {
@@ -71,19 +68,19 @@ public class GameSessionTests
     }
 
     [Fact]
-    public void Run_SolvingMove_ShowsCongratulations()
+    public void Run_WhenSolvingMove_ShowsCongratulations()
     {
         var board = CreateAlmostSolvedBoard();
         SetupCommands(GameCommand.MoveLeft);
 
         CreateSession(board).Run();
 
-        _renderer.Received(2).RenderBoard(board); // before move + after solved
+        _renderer.Received(2).RenderBoard(board);
         _renderer.Received().RenderMessage(Arg.Is<string>(m => m.Contains("Congratulations")));
     }
 
     [Fact]
-    public void Run_MultipleMovesBeforeSolving_TracksCorrectMoveCount()
+    public void Run_WhenMultipleMovesBeforeSolving_TracksCorrectMoveCount()
     {
         var board = new Board(new int[,]
         {

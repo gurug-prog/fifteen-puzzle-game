@@ -2,9 +2,6 @@ using FifteenPuzzle.Game;
 
 namespace FifteenPuzzle.IO;
 
-/// <summary>
-/// Renders the 15-puzzle board to the terminal using Unicode box-drawing characters.
-/// </summary>
 public sealed class ConsoleRenderer : IRenderer
 {
     private const string TopBorder    = "╔════╦════╦════╦════╗";

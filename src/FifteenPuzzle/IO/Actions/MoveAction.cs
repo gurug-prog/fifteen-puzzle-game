@@ -2,9 +2,6 @@ using FifteenPuzzle.Game;
 
 namespace FifteenPuzzle.IO.Actions;
 
-/// <summary>
-/// Slides a tile in the specified direction.
-/// </summary>
 public sealed class MoveAction : IGameAction
 {
     private readonly Direction _direction;

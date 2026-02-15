@@ -1,8 +1,5 @@
 namespace FifteenPuzzle.Game;
 
-/// <summary>
-/// Represents a 4×4 sliding puzzle board with 15 numbered tiles and one empty space.
-/// </summary>
 public sealed class Board
 {
     public const int Size = 4;
@@ -35,10 +32,6 @@ public sealed class Board
         }
     }
 
-    /// <summary>
-    /// Attempts to slide a tile in the given direction into the empty space.
-    /// Returns true if the move was valid and executed.
-    /// </summary>
     public bool TryMove(Direction direction)
     {
         var source = GetTileSourcePosition(direction);
@@ -78,10 +71,6 @@ public sealed class Board
         return flat;
     }
 
-    /// <summary>
-    /// Determines which tile would slide into the empty space for a given direction.
-    /// The tile comes from the opposite side — e.g. sliding "Up" pulls from below the blank.
-    /// </summary>
     private Position GetTileSourcePosition(Direction direction) => direction switch
     {
         Direction.Up    => new Position(EmptyPosition.Row + 1, EmptyPosition.Col),

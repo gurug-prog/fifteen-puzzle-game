@@ -2,9 +2,6 @@ using FifteenPuzzle.Game;
 
 namespace FifteenPuzzle.IO.Actions;
 
-/// <summary>
-/// Handles unrecognised input.
-/// </summary>
 public sealed class InvalidAction : IGameAction
 {
     private readonly IRenderer _renderer;

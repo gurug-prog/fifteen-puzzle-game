@@ -5,7 +5,7 @@ namespace FifteenPuzzle.Tests;
 public class BoardGeneratorTests
 {
     [Fact]
-    public void Generate_ProducesSolvableBoard()
+    public void Generate_WhenCalled_ProducesSolvableBoard()
     {
         var generator = new BoardGenerator(new Random(42));
         var board = generator.Generate();
@@ -15,7 +15,7 @@ public class BoardGeneratorTests
     }
 
     [Fact]
-    public void Generate_MultipleTimes_AlwaysProducesSolvableBoards()
+    public void Generate_WhenCalledMultipleTimes_AlwaysProducesSolvableBoards()
     {
         var generator = new BoardGenerator(new Random(123));
 
@@ -29,7 +29,7 @@ public class BoardGeneratorTests
     }
 
     [Fact]
-    public void Generate_BoardContainsAllTileValues()
+    public void Generate_WhenCalled_ContainsAllTileValues()
     {
         var generator = new BoardGenerator(new Random(42));
         var board = generator.Generate();
@@ -42,7 +42,7 @@ public class BoardGeneratorTests
     }
 
     [Fact]
-    public void Generate_DifferentSeeds_ProduceDifferentBoards()
+    public void Generate_WhenDifferentSeeds_ProduceDifferentBoards()
     {
         var board1 = new BoardGenerator(new Random(1)).Generate();
         var board2 = new BoardGenerator(new Random(2)).Generate();
@@ -51,7 +51,7 @@ public class BoardGeneratorTests
     }
 
     [Fact]
-    public void IsSolvable_SolvedState_ReturnsTrue()
+    public void IsSolvable_WhenSolvedState_ReturnsTrue()
     {
         int[] solved = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 0];
 
@@ -59,30 +59,23 @@ public class BoardGeneratorTests
     }
 
     [Fact]
-    public void IsSolvable_ClassicUnsolvable_ReturnsFalse()
+    public void IsSolvable_WhenClassicUnsolvable_ReturnsFalse()
     {
-        // 14 and 15 swapped — the classic unsolvable configuration
         int[] unsolvable = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 15, 14, 0];
 
         Assert.False(BoardGenerator.IsSolvable(unsolvable));
     }
 
     [Fact]
-    public void IsSolvable_KnownSolvableConfiguration_ReturnsTrue()
+    public void IsSolvable_WhenKnownSolvableConfiguration_ReturnsTrue()
     {
-        // A shuffled but solvable configuration
         int[] solvable = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 0, 13, 14, 15, 12];
-        // Inversions: 3 (15>12, 14>12, 13>12 — wait let me recount)
-        // Actually: 0 is at index 11 (row 2, col 3). Row from bottom = 4-2 = 2.
-        // Values without 0: 1,2,3,4,5,6,7,8,9,10,11,13,14,15,12
-        // Inversions: (13,12), (14,12), (15,12) = 3
-        // 3 + 2 = 5 (odd) → solvable
 
         Assert.True(BoardGenerator.IsSolvable(solvable));
     }
 
     [Fact]
-    public void CountInversions_SolvedState_ReturnsZero()
+    public void CountInversions_WhenSolvedState_ReturnsZero()
     {
         int[] solved = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 0];
 
@@ -90,7 +83,7 @@ public class BoardGeneratorTests
     }
 
     [Fact]
-    public void CountInversions_SingleSwap_ReturnsOne()
+    public void CountInversions_WhenSingleSwap_ReturnsOne()
     {
         int[] oneInversion = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 15, 14, 0];
 
@@ -98,24 +91,23 @@ public class BoardGeneratorTests
     }
 
     [Fact]
-    public void CountInversions_ReverseSorted_ReturnsMaxInversions()
+    public void CountInversions_WhenReverseSorted_ReturnsMaxInversions()
     {
         int[] reversed = [15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1, 0];
-        // 15 non-zero values in descending order: C(15,2) = 105 inversions
+
         Assert.Equal(105, BoardGenerator.CountInversions(reversed));
     }
 
     [Fact]
-    public void CountInversions_IgnoresEmptyTile()
+    public void CountInversions_WhenEmptyTilePresent_IgnoresIt()
     {
-        // 0 at front, then sorted → 0 inversions (0 is ignored)
         int[] values = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15];
 
         Assert.Equal(0, BoardGenerator.CountInversions(values));
     }
 
     [Fact]
-    public void EnsureSolvable_FixesUnsolvableConfiguration()
+    public void EnsureSolvable_WhenUnsolvable_FixesConfiguration()
     {
         int[] unsolvable = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 15, 14, 0];
         Assert.False(BoardGenerator.IsSolvable(unsolvable));
@@ -126,18 +118,18 @@ public class BoardGeneratorTests
     }
 
     [Fact]
-    public void EnsureSolvable_PreservesSolvableConfiguration()
+    public void EnsureSolvable_WhenAlreadySolvable_PreservesConfiguration()
     {
         int[] solvable = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 0];
         var original = solvable.ToArray();
 
         BoardGenerator.EnsureSolvable(solvable);
 
-        Assert.Equal(original, solvable); // unchanged
+        Assert.Equal(original, solvable);
     }
 
     [Fact]
-    public void EnsureSolvable_ResultContainsAllValues()
+    public void EnsureSolvable_WhenApplied_ResultContainsAllValues()
     {
         int[] unsolvable = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 15, 14, 0];
 

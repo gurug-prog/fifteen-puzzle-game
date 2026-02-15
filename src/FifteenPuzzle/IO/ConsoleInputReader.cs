@@ -1,9 +1,5 @@
 namespace FifteenPuzzle.IO;
 
-/// <summary>
-/// Reads game commands from the console via single key presses.
-/// Supports WASD, arrow keys, and Q/Escape to quit.
-/// </summary>
 public sealed class ConsoleInputReader : IInputReader
 {
     public GameCommand ReadCommand()
